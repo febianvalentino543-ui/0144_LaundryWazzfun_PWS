@@ -1,26 +1,22 @@
 const express = require('express');
 const cors = require('cors');
+const authRoutes = require('./routes/authRoutes');
+const { notFound, errorHandler } = require('./middlewares/errorHandler');
 
 const app = express();
 
-// Middleware global
-app.use(cors());              // izinkan akses dari frontend/domain lain
-app.use(express.json());      // baca body request berformat JSON
-app.use(express.urlencoded({ extended: true })); // baca body form
+app.use(cors());
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-// Endpoint cek kesehatan API
 app.get('/', (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: 'Laundry Wazzfun API berjalan',
-  });
+  res.status(200).json({ success: true, message: 'Laundry Wazzfun API berjalan' });
 });
 
-// (nanti) app.use('/api/auth', authRoutes); dst.
+// Routes
+app.use('/api/auth', authRoutes);
 
-// Handler 404 untuk endpoint yang tidak ada
-const { notFound, errorHandler } = require('./middlewares/errorHandler');
-
+// Harus paling bawah
 app.use(notFound);
 app.use(errorHandler);
 
