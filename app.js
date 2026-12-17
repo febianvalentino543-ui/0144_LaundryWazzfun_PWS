@@ -19,8 +19,9 @@ app.get('/', (req, res) => {
 // (nanti) app.use('/api/auth', authRoutes); dst.
 
 // Handler 404 untuk endpoint yang tidak ada
-app.use((req, res) => {
-  res.status(404).json({ success: false, message: 'Endpoint tidak ditemukan' });
-});
+const { notFound, errorHandler } = require('./middlewares/errorHandler');
+
+app.use(notFound);
+app.use(errorHandler);
 
 module.exports = app;
