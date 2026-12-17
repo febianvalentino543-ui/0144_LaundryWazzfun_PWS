@@ -6,9 +6,9 @@ const PORT = process.env.PORT || 3000;
 
 async function startServer() {
   try {
-    // 1. Tes koneksi ke PostgreSQL
     await sequelize.authenticate();
-    console.log('✅ Database terhubung');
+    await sequelize.sync({ alter: true });
+    console.log('✅ Database terhubung & tabel tersinkron');
 
     // 2. Jalankan server
     app.listen(PORT, () => {
