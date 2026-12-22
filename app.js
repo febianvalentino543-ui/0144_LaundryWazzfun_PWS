@@ -4,6 +4,7 @@ const authRoutes = require('./routes/authRoutes');
 const { notFound, errorHandler } = require('./middlewares/errorHandler');
 const paketRoutes = require('./routes/paketRoutes'); 
 const pelangganRoutes = require('./routes/pelangganRoutes');
+const userRoutes = require('./routes/userRoutes');
 
 const app = express();
 
@@ -19,6 +20,7 @@ app.get('/', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/paket', paketRoutes); 
 app.use('/api/pelanggan', pelangganRoutes);
+app.use('/api/users', userRoutes);
 
 // Harus paling bawah
 app.use(notFound);
