@@ -1,6 +1,6 @@
 const sequelize = require('../config/database');
 
-const User = require('./user');
+const User = require('./User');
 const RefreshToken = require('./RefreshToken');
 const Pelanggan = require('./Pelanggan');
 const PaketLayanan = require('./PaketLayanan');
