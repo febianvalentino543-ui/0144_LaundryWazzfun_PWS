@@ -7,6 +7,8 @@ const pelangganRoutes = require('./routes/pelangganRoutes');
 const userRoutes = require('./routes/userRoutes');
 const pesananRoutes = require('./routes/pesananRoutes');
 const pembayaranRoutes = require('./routes/pembayaranRoutes');
+const swaggerUi = require('swagger-ui-express');
+const swaggerDocument = require('./docs/swagger');
 
 const app = express();
 
@@ -25,6 +27,10 @@ app.use('/api/pelanggan', pelangganRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/pesanan', pesananRoutes);
 app.use('/api/pembayaran', pembayaranRoutes);
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument, {
+  customSiteTitle: 'Laundry Wazzfun API',
+  swaggerOptions: { persistAuthorization: true }, // token tidak hilang saat halaman di-refresh
+}));
 
 // Harus paling bawah
 app.use(notFound);
