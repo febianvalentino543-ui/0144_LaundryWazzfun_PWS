@@ -6,6 +6,7 @@ const paketRoutes = require('./routes/paketRoutes');
 const pelangganRoutes = require('./routes/pelangganRoutes');
 const userRoutes = require('./routes/userRoutes');
 const pesananRoutes = require('./routes/pesananRoutes');
+const pembayaranRoutes = require('./routes/pembayaranRoutes');
 
 const app = express();
 
@@ -23,6 +24,7 @@ app.use('/api/paket', paketRoutes);
 app.use('/api/pelanggan', pelangganRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/pesanan', pesananRoutes);
+app.use('/api/pembayaran', pembayaranRoutes);
 
 // Harus paling bawah
 app.use(notFound);
