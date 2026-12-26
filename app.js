@@ -27,9 +27,20 @@ app.use('/api/pelanggan', pelangganRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/pesanan', pesananRoutes);
 app.use('/api/pembayaran', pembayaranRoutes);
+
+const SWAGGER_CDN = 'https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.36.0';
+
+app.get('/api-docs', (req, res, next) => (
+  req.path.endsWith('/') ? next() : res.redirect('/api-docs/')
+));
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument, {
   customSiteTitle: 'Laundry Wazzfun API',
-  swaggerOptions: { persistAuthorization: true }, // token tidak hilang saat halaman di-refresh
+  customCssUrl: `${SWAGGER_CDN}/swagger-ui.css`,
+  customJs: [
+    `${SWAGGER_CDN}/swagger-ui-bundle.js`,
+    `${SWAGGER_CDN}/swagger-ui-standalone-preset.js`,
+  ],
+  swaggerOptions: { persistAuthorization: true },
 }));
 
 // Harus paling bawah
